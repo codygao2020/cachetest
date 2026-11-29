@@ -1,0 +1,14 @@
+name: c
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p d && echo "MARKER_OK_123" > d/x.txt
+      - uses: actions/cache@v4
+        with:
+          path: d
+          key: testcache-x1
